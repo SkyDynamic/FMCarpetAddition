@@ -6,15 +6,12 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
-
 public class EnderPearlChunkLoader {
     private static final HashMap<ServerPlayer, Set<ThrownEnderpearl>> enderPearls = new HashMap<>();
-
     private static final TicketType ENDER_PEARL = TicketType.ENDER_PEARL;
 
     public static void registerEnderPearl(ThrownEnderpearl thrownEnderpearl) {
@@ -24,7 +21,9 @@ public class EnderPearlChunkLoader {
 
     public static void deregisterEnderPearl(ThrownEnderpearl thrownEnderpearl) {
         ServerPlayer owner = (ServerPlayer) thrownEnderpearl.getOwner();
-        enderPearls.get(owner).remove(thrownEnderpearl);
+        if (enderPearls.containsKey(owner)) {
+            enderPearls.get(owner).remove(thrownEnderpearl);
+        }
     }
 
     public static Set<ThrownEnderpearl> getEnderPearls(ServerPlayer owner) {

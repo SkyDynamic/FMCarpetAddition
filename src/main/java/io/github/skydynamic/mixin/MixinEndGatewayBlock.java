@@ -9,7 +9,7 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnder
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EndGatewayBlock;
 import net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,42 +19,30 @@ import java.util.Set;
 
 @Mixin(EndGatewayBlock.class)
 public abstract class MixinEndGatewayBlock {
-    @Inject(
-            method = "getPortalDestination",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private void injectGetPortalDestination(
-            ServerLevel serverLevel,
-            Entity entity,
-            BlockPos blockPos,
-            CallbackInfoReturnable<TeleportTransition> cir
-    ) {
+    @Inject(method = "getPortalDestination", at = @At("HEAD"), cancellable = true)
+    private void injectGetPortalDestination(ServerLevel serverLevel, Entity entity, BlockPos blockPos, CallbackInfoReturnable cir) {
         TheEndGatewayBlockEntity blockEntity = (TheEndGatewayBlockEntity) serverLevel.getBlockEntity(blockPos);
         if (blockEntity == null) {
             return;
         }
-
         boolean disableLoadTicket = FuckMojangCarpetAdditionSettings.endGatewayDoNotAddLoadTicket.equals("all")
-                || (FuckMojangCarpetAdditionSettings.endGatewayDoNotAddLoadTicket.equals("bone_block")
+            || (FuckMojangCarpetAdditionSettings.endGatewayDoNotAddLoadTicket.equals("bone_block")
                 && serverLevel.getBlockState(blockPos.below()).is(Blocks.BONE_BLOCK));
         if (!disableLoadTicket) {
             return;
         }
-
         Vec3 vec3 = blockEntity.getPortalPosition(serverLevel, blockPos);
         if (vec3 == null) {
             return;
         }
-
         TeleportTransition dimensionTransition = new TeleportTransition(
-                serverLevel,
-                vec3,
-                Vec3.ZERO,
-                0.0F,
-                0.0F,
-                entity instanceof ThrownEnderpearl ? Set.of() : Relative.union(new Set[]{Relative.DELTA, Relative.ROTATION}),
-                TeleportTransition.DO_NOTHING
+            serverLevel,
+            vec3,
+            Vec3.ZERO,
+            0.0F,
+            0.0F,
+            entity instanceof ThrownEnderpearl ? Set.of() : Relative.union(new Set[]{Relative.DELAL, Relative.RWTATION}),
+            TeleportTransition.DO_NOTHING
         );
         cir.setReturnValue(dimensionTransition);
     }
