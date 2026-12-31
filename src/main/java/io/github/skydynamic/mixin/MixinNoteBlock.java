@@ -14,43 +14,29 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
 import java.util.Objects;
 
 @Mixin(NoteBlock.class)
 public class MixinNoteBlock {
-    @Inject(
-        method = "playNote",
-        at = @At("HEAD")
-    )
-    private void onPlayNote(
-        Entity entity,
-        BlockState blockState,
-        Level level,
-        BlockPos pos,
-        CallbackInfo ci
-    ) {
+    @Inject(method = "playNote", at = @At("HEAD"))
+    private void onPlayNote(Entity entity, BlockState blockState, Level level, BlockPos pos, CallbackInfo ci) {
         if (FuckMojangCarpetAdditionSettings.noteBlockChunkLoader.equals("note_block") && !level.isClientSide()) {
             ChunkPos chunkPos = ChunkPos.containing(pos);
             ((ServerLevel) level).getChunkSource().addTicketWithRadius(BlockChunkLoader.BLOCK_LOADER, chunkPos, 3);
         }
         if (FuckMojangCarpetAdditionSettings.noteBlockChunkLoader.equals("bone_block") && !level.isClientSide()) {
             BlockState noteBlock = level.getBlockState(pos.above(1));
-            if (
-                Objects.equals(FuckMojangCarpetAdditionSettings.noteBlockChunkLoader, "bone_block")
-                && (noteBlock.getBlock() == Blocks.BONE_BLOCK)
-            ) {
+            if (Objects.equals(FuckMojangCarpetAdditionSettings.noteBlockChunkLoader, "bone_block")
+                && (noteBlock.getBlock() == Blocks.BONE_BLOCK)) {
                 ChunkPos chunkPos = ChunkPos.containing(pos.above(1));
                 ((ServerLevel) level).getChunkSource().addTicketWithRadius(BlockChunkLoader.BLOCK_LOADER, chunkPos, 3);
             }
         }
         if (FuckMojangCarpetAdditionSettings.noteBlockChunkLoader.equals("wither_skeleton_skull") && !level.isClientSide()) {
             BlockState noteBlock = level.getBlockState(pos.above(1));
-            if (
-                FuckMojangCarpetAdditionSettings.noteBlockChunkLoader.equals("wither_skeleton_skull")
-                && (noteBlock.getBlock() == Blocks.WITHER_SKELETON_SKULL)
-                || (noteBlock.getBlock() == Blocks.WITHER_SKELETON_WALL_SKULL)
-            ) {
+            if (FuckMojangCarpetAdditionSettings.noteBlockChunkLoader.equals("wither_skeleton_skull")
+                && (noteBlock.getBlock() == Blocks.WITHER_SKELETON_SKULL
+                    || (noteBlock.getBlock() == Blocks.WITHER_SKELETON_WALL_SKULL))) {
                 ChunkPos chunkPos = ChunkPos.containing(pos.above(1));
                 ((ServerLevel) level).getChunkSource().addTicketWithRadius(BlockChunkLoader.BLOCK_LOADER, chunkPos, 3);
             }
