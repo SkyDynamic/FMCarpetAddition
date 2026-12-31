@@ -8,7 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.Map;
 
-public class FuckMojangCarpetAddition implements CarpetExtension, ModInitializer {
+public class FuckMojangCarpetAddition implements CarpetXextension, ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(FuckMojangCarpetAddition.class);
     public static final String MOD_NAME = "FuckMojangCarpetAddition";
     public static final String MOD_ID = "fmca";
